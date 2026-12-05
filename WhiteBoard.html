@@ -324,12 +324,12 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;bac
     <span class="hm">Clear</span>
   </button>
 
-  <button class="tb" id="btn-dl" title="Download PNG (Ctrl+S)">
+  <button class="tb" id="btn-dl" title="Download JPG (Ctrl+S)">
     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
     <span class="hm">Download</span>
   </button>
 
-  <button class="tb" id="btn-dl-frame" title="Download selected frame as PNG">
+  <button class="tb" id="btn-dl-frame" title="Download selected frame as JPG">
     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><polyline points="8 12 12 16 16 12"/><line x1="12" y1="8" x2="12" y2="16"/></svg>
     <span class="hm">Download Frame</span>
   </button>
@@ -935,8 +935,8 @@ document.getElementById('btn-dl').addEventListener('click',()=>{
   if(gridOn) tc.drawImage(gcv,0,0);
   tc.drawImage(wb,0,0);
   const a=document.createElement('a');
-  a.download='whiteboard-'+Date.now()+'.png';
-  a.href=tmp.toDataURL('image/png'); a.click(); toast('Downloaded!');
+  a.download='whiteboard-'+Date.now()+'.jpg';
+  a.href=tmp.toDataURL('image/jpeg',0.95); a.click(); toast('Downloaded!');
 });
 
 /* ── DOWNLOAD SELECTED FRAME ── */
@@ -954,8 +954,8 @@ document.getElementById('btn-dl-frame').addEventListener('click',()=>{
   if(gridOn) tc.drawImage(gcv,-Math.round(x),-Math.round(y));
   tc.drawImage(wb,-Math.round(x),-Math.round(y));
   const a=document.createElement('a');
-  a.download='frame-'+Date.now()+'.png';
-  a.href=tmp.toDataURL('image/png'); a.click();
+  a.download='frame-'+Date.now()+'.jpg';
+  a.href=tmp.toDataURL('image/jpeg',0.95); a.click();
   toast('📦 Frame downloaded!');
 });
 
